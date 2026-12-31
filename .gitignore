@@ -1,0 +1,15 @@
+# Збірка
+bin/
+obj/
+
+# Файл, який створює ПР №4 під час роботи
+report.json
+
+# Локальні матеріали: силабус, звіти, чернетки, нотатки
+*.pdf
+*.docx
+*:Zone.Identifier
+materials/
+reports/
+drafts/
+.vscode/
