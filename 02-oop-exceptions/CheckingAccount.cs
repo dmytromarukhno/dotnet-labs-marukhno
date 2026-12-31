@@ -12,7 +12,8 @@ class CheckingAccount : BankAccount
             : throw new ArgumentException("Ліміт овердрафту не може бути від'ємним.");
     }
 
-    public CheckingAccount(string owner, double balance, double overdraftLimit) : base(owner, balance)
+    public CheckingAccount(string owner, double balance, double overdraftLimit)
+        : base(owner, balance)
     {
         OverdraftLimit = overdraftLimit;
     }
@@ -25,7 +26,8 @@ class CheckingAccount : BankAccount
         if (newBalance < -OverdraftLimit)
         {
             throw new InsufficientFundsException(
-                $"Після зняття баланс становитиме {newBalance:F2} грн, а ліміт овердрафту: {OverdraftLimit:F2} грн.");
+                $"Після зняття баланс становитиме {newBalance:F2} грн, "
+                + $"а ліміт овердрафту: {OverdraftLimit:F2} грн.");
         }
 
         Balance = newBalance;

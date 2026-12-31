@@ -47,7 +47,8 @@ abstract class BankAccount : IComparable<BankAccount>
     public virtual string GetInfo() => $"{Owner}: баланс {Balance:F2} грн";
 
     // Природний порядок рахунків: від найменшого балансу до найбільшого
-    public int CompareTo(BankAccount? other) => other is null ? 1 : Balance.CompareTo(other.Balance);
+    public int CompareTo(BankAccount? other) =>
+        other is null ? 1 : Balance.CompareTo(other.Balance);
 
     protected static void CheckAmount(double amount)
     {

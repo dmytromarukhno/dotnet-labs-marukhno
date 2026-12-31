@@ -151,7 +151,8 @@ class Program
 
         _parcels = parts.SelectMany(p => p).ToList();
         string mode = parallel ? "одночасно" : "послідовно";
-        Console.WriteLine($"Завантажено {mode}: {_parcels.Count} посилок за {stopwatch.ElapsedMilliseconds} мс.");
+        Console.WriteLine($"Завантажено {mode}. Посилок: {_parcels.Count}, "
+            + $"час: {stopwatch.ElapsedMilliseconds} мс.");
         return true;
     }
 
@@ -177,8 +178,9 @@ class Program
         Console.WriteLine("\n--- Статистика за службами ---");
         foreach (var s in statistics)
         {
-            Console.WriteLine($"{s.Carrier}: в дорозі {s.InTransitCount}, у відділенні {s.AtBranchCount}, "
-                + $"отримано {s.ReceivedCount}, загальна вага {s.TotalWeight:F1} кг");
+            Console.WriteLine($"{s.Carrier}: в дорозі {s.InTransitCount}, "
+                + $"у відділенні {s.AtBranchCount}, отримано {s.ReceivedCount}, "
+                + $"загальна вага {s.TotalWeight:F1} кг");
         }
         return true;
     }
@@ -227,7 +229,8 @@ class Program
 
         foreach (var p in delayed)
         {
-            Console.WriteLine($"{p.DaysInTransit} дн. | {p.Carrier} | {p.TrackingNumber} | {p.City}");
+            Console.WriteLine(
+                $"{p.DaysInTransit} дн. | {p.Carrier} | {p.TrackingNumber} | {p.City}");
         }
         return true;
     }
@@ -255,7 +258,12 @@ class Program
             _parcels,
             o => o.TrackingNumber,
             p => p.TrackingNumber,
-            (o, matches) => new { o.OrderId, o.TrackingNumber, Parcel = matches.FirstOrDefault() });
+            (o, matches) => new
+            {
+                o.OrderId,
+                o.TrackingNumber,
+                Parcel = matches.FirstOrDefault()
+            });
 
         foreach (var r in result)
         {
@@ -289,7 +297,7 @@ class Program
         try
         {
             await File.WriteAllTextAsync(ReportFile, json);
-            Console.WriteLine($"Звіт збережено у файл {Path.GetFullPath(ReportFile)}");
+            Console.WriteLine($"Звіт збережено у файл {ReportFile}");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

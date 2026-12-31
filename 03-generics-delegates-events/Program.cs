@@ -15,8 +15,9 @@ class Program
         ExpenseLog<Expense> log = new(Budget);
         List<Expense> overBudget = new();
 
-        log.BudgetExceeded += PrintBudgetWarning;                  // підписник 1: іменований метод
-        log.BudgetExceeded += (sender, e) => overBudget.Add(e.Item); // підписник 2: лямбда-вираз
+        // Підписник 1: іменований метод, підписник 2: лямбда-вираз
+        log.BudgetExceeded += PrintBudgetWarning;
+        log.BudgetExceeded += (sender, e) => overBudget.Add(e.Item);
 
         log.Add(new Expense("Їжа", "АТБ", 400, new DateTime(2026, 11, 12)));
         log.Add(new Expense("Транспорт", "Укрзалізниця", 600, new DateTime(2026, 11, 20)));
@@ -84,7 +85,8 @@ class Program
 
     static bool HandleChooseGrouping(ExpenseLog<Expense> log)
     {
-        Console.WriteLine("0 - без групування, 1 - за категорією, 2 - за магазином, 3 - за місяцем");
+        Console.WriteLine(
+            "0 - без групування, 1 - за категорією, 2 - за магазином, 3 - за місяцем");
         Func<Expense, string>? grouping = ReadInt("Групування: ", 0, 3) switch
         {
             1 => e => e.Category,
@@ -151,12 +153,14 @@ class Program
         while (true)
         {
             string input = ReadLine(prompt).Replace(',', '.');
-            if (decimal.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal value)
-                && value > 0 && value <= MaxAmount && decimal.Round(value, 2) == value)
+            bool isNumber = decimal.TryParse(
+                input, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal value);
+            if (isNumber && value > 0 && value <= MaxAmount && decimal.Round(value, 2) == value)
             {
                 return value;
             }
-            Console.WriteLine($"Некоректне значення. Введіть суму від 0,01 до {MaxAmount:0} грн.");
+            Console.WriteLine(
+                $"Некоректне значення. Введіть суму від 0,01 до {MaxAmount:0} грн.");
         }
     }
 }

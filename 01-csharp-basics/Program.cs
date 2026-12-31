@@ -61,7 +61,8 @@ class Program
         }
 
         Console.WriteLine($"Найкращий результат (спроб): {FindBestResult(results)}");
-        Console.WriteLine($"Середня кількість спроб у виграних партіях: {CalculateAverage(results):F2}");
+        double average = CalculateAverage(results);
+        Console.WriteLine($"Середня кількість спроб у виграних партіях: {average:F2}");
         return true;
     }
 
@@ -69,19 +70,21 @@ class Program
     static int? PlayGame(int maxAttempts)
     {
         int secret = Random.Shared.Next(MinNumber, MaxNumber + 1);
-        Console.WriteLine($"\nЗагадано число від {MinNumber} до {MaxNumber}. Кількість спроб: {maxAttempts}.");
+        Console.WriteLine($"\nЗагадано число від {MinNumber} до {MaxNumber}.");
+        Console.WriteLine($"Кількість спроб: {maxAttempts}.");
 
         for (int attempt = 1; attempt <= maxAttempts; attempt++)
         {
             int guess = ReadInt($"Спроба {attempt}: ", MinNumber, MaxNumber);
             if (guess == secret)
             {
-                Console.WriteLine($"Вітаємо! Число {secret} вгадано. Використано спроб: {attempt}.");
+                Console.WriteLine($"Вітаємо! Число вгадано. Використано спроб: {attempt}.");
                 return attempt;
             }
 
             string hint = secret > guess ? "більше" : "менше";
-            Console.WriteLine($"Загадане число {hint}. Залишилось спроб: {maxAttempts - attempt}.");
+            int left = maxAttempts - attempt;
+            Console.WriteLine($"Загадане число {hint}. Залишилось спроб: {left}.");
         }
 
         Console.WriteLine($"Спроби вичерпано. Було загадано число {secret}.");
@@ -101,7 +104,7 @@ class Program
         return count;
     }
 
-    // Мінімум серед виграних партій. Порівняння з null завжди хибне, тому програші пропускаються
+    // Мінімум серед виграних партій. Порівняння з null хибне, тому програші пропускаються
     static int FindBestResult(List<int?> results)
     {
         int best = MaxAttempts;
@@ -136,7 +139,8 @@ class Program
         while (true)
         {
             Console.Write(prompt);
-            string input = Console.ReadLine() ?? throw new EndOfStreamException("Введення завершено.");
+            string input = Console.ReadLine()
+                ?? throw new EndOfStreamException("Введення завершено.");
             if (int.TryParse(input, out int value) && value >= min && value <= max)
             {
                 return value;

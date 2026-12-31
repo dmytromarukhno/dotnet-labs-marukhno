@@ -56,5 +56,6 @@ class ExpenseLog<T> where T : IHasAmount
         }
     }
 
-    protected virtual void OnBudgetExceeded(BudgetExceededEventArgs<T> e) => BudgetExceeded?.Invoke(this, e);
+    protected virtual void OnBudgetExceeded(BudgetExceededEventArgs<T> e) =>
+        BudgetExceeded?.Invoke(this, e);
 }

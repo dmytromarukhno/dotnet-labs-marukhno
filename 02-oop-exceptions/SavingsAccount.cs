@@ -12,23 +12,26 @@ class SavingsAccount : BankAccount
             : throw new ArgumentException("Мінімальний залишок не може бути від'ємним.");
     }
 
-    public SavingsAccount(string owner, double balance, double minimumBalance) : base(owner, balance)
+    public SavingsAccount(string owner, double balance, double minimumBalance)
+        : base(owner, balance)
     {
         MinimumBalance = minimumBalance;
         if (balance < minimumBalance)
         {
-            throw new ArgumentException("Початковий баланс не може бути меншим за мінімальний залишок.");
+            throw new ArgumentException(
+                "Початковий баланс не може бути меншим за мінімальний залишок.");
         }
     }
 
     public override void Withdraw(double amount)
     {
-        // Округлення до копійок прибирає похибку double, щоб зняття рівно до межі було дозволене
+        // Округлення прибирає похибку double, щоб зняття рівно до межі було дозволене
         double newBalance = Math.Round(Balance - amount, 2);
         if (newBalance < MinimumBalance)
         {
             throw new InsufficientFundsException(
-                $"Після зняття залишиться {newBalance:F2} грн, а мінімальний залишок: {MinimumBalance:F2} грн.");
+                $"Після зняття залишиться {newBalance:F2} грн, "
+                + $"а мінімальний залишок: {MinimumBalance:F2} грн.");
         }
 
         base.Withdraw(amount);

@@ -46,7 +46,10 @@ class Program
         int type = ReadInt("Тип рахунку (1 - ощадний, 2 - поточний): ", 1, 2);
         string owner = ReadLine("Власник: ");
         double balance = ReadMoney("Початковий баланс, грн: ");
-        double limit = ReadMoney(type == 1 ? "Мінімальний залишок, грн: " : "Ліміт овердрафту, грн: ");
+        string limitPrompt = type == 1
+            ? "Мінімальний залишок, грн: "
+            : "Ліміт овердрафту, грн: ";
+        double limit = ReadMoney(limitPrompt);
 
         // Допустимість значень перевіряють самі класи рахунків
         try
@@ -150,8 +153,9 @@ class Program
         while (true)
         {
             string input = ReadLine(prompt).Replace(',', '.');
-            if (double.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture, out double value)
-                && double.IsFinite(value) && Math.Round(value, 2) == value)
+            bool isNumber = double.TryParse(
+                input, NumberStyles.Float, CultureInfo.InvariantCulture, out double value);
+            if (isNumber && double.IsFinite(value) && Math.Round(value, 2) == value)
             {
                 return value;
             }
